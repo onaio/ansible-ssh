@@ -10,7 +10,7 @@ Performs the following tasks related to SSH in a host:
 Dependencies
 ------------
 
-- devsec.hardening.ssh_hardening provided by the [devsec.hardening](https://galaxy.ansible.com/devsec/hardening) collection.
+- devsec.hardening.ssh_hardening provided by the [devsec.hardening](https://galaxy.ansible.com/devsec/hardening) collection. Ubuntu 26.04 needs version 10.6.0 or later.
 
 License
 -------
