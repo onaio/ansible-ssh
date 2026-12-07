@@ -1,6 +1,8 @@
 ---
 - name: Create temporary directory for storing authorized CA keys
   delegate_to: "127.0.0.1"
+  # Writes only to the controller, so check mode can build the file and diff the copy below
+  check_mode: false
   become: "{{ ssh_become_local_user }}"
   become_user: "{{ ssh_local_user }}"
   ansible.builtin.file:
@@ -11,6 +13,7 @@
 
 - name: Download authorized CA keys from Vault
   delegate_to: "127.0.0.1"
+  check_mode: false
   become: "{{ ssh_become_local_user }}"
   become_user: "{{ ssh_local_user }}"
   ansible.builtin.shell:
@@ -25,6 +28,7 @@
 
 - name: Make sure the temporary combined CA certs file doesn't exist
   delegate_to: "127.0.0.1"
+  check_mode: false
   become: "{{ ssh_become_local_user }}"
   become_user: "{{ ssh_local_user }}"
   ansible.builtin.file:
@@ -33,6 +37,7 @@
 
 - name: Copy the downloaded CA keys to one file
   delegate_to: "127.0.0.1"
+  check_mode: false
   become: "{{ ssh_become_local_user }}"
   become_user: "{{ ssh_local_user }}"
   ansible.builtin.shell:
